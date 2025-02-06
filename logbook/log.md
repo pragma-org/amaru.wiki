@@ -1,3 +1,30 @@
+## 2025-02-06
+
+### Slimer logs for consensus
+
+Consensus pipeline has been split in two parts, with ledger's block validation in between, so it now looks like:
+
+```mermaid
+flowchart LR
+  id1[receive & process header] --> id2[validate block] --> id3 [store & forward block]
+```
+
+The last stage is currently just used for logging the outcome of the block validation, but we'll next plug in block storage and peer forwarding, which is the most involved part as we'll need to implement chain sync and block fetch protocol servers.
+
+A possible solution to the "error handling" problem we outlined yesterday would be to use some _state versioning_ scheme, similar to how MVCC works in Databases. We could leverage the fact that headers contain a reference to their parent, and _snapshot_ the state indexed by header hash:
+
+* When a header $H_1$ is received, we validate it and compute a candidate chain, then download/validate block, etc.
+* The candidate chain $C_1$ is tracked in the `ChainSelector` as one possible future of the selected chain
+* When another header $H_2$ is received, there are several options:
+  * the new header has $H_1$ as parent and $H_1$ processing has finished: we can proceed with $H_2$, creating a new candidate chain indexed by it
+  * the new header has $H_1$ as parent and $H_1$ is still in the pipeline: this means we need to wait so we can _retry_ the stage until $H_1$ is no longer in the pipeline
+  * the new header has not $H_1$ as parent: this means we have a possible fork, we proceed with $H_2$ processing, creating a new candidate chain indexed by it
+* When header $H_1$ reaches the end of the pipeline, we need to update _atomically_ the chain state from the candidate chain induced by it, depending on the longest chain rule
+
+S. suggested this is something [Scott Wlaschin](https://scottwlaschin.com) talked at length about, and we make a small experiment to study the problem and how to solve it.
+
+While working on this, I also tried to clean up and organise logs and spans in a better way. An small problem is that by splitting the pipeline in several stages, we lose "automatic" span computations for the various steps, so we need to reconstruct that in some ways, possibly passing down spans through the various stages?
+
 ## 2025-02-05
 
 ### Consensus <-> Ledger pipeline
