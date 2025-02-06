@@ -6,7 +6,8 @@ Consensus pipeline has been split in two parts, with ledger's block validation i
 
 ```mermaid
 flowchart LR
-  id1[receive & process header] --> id2[validate block] --> id3 [store & forward block]
+  id1[receive & process header] --> id2[validate block]
+  id2[validate block] --> id3[store & forward block]
 ```
 
 The last stage is currently just used for logging the outcome of the block validation, but we'll next plug in block storage and peer forwarding, which is the most involved part as we'll need to implement chain sync and block fetch protocol servers.
