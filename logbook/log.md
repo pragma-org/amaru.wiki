@@ -1,3 +1,22 @@
+## 2025-02-10
+
+### Connecting [simulation-testing](https://github.com/pragma-org/simulation-testing) and [amaru](https://github.com/pragma-org/amaru)
+
+Started work towards connecting simulation testing and amaru, first as a slow but "simple" out-of-process test environment that talks to the SUT through stdin/stdout.
+I have created a new crate with a new executable `amaru-sim` for that purpose, and then spent some time trying to get the ingress part right. The [maelstrom-node](https://github.com/sitano/maelstrom-rust-node) seems quite promising as it contains already types and logic to fly around messages, connect nodes, run various parts asynchronously, etc. The [protocol](https://github.com/jepsen-io/maelstrom/blob/main/doc/protocol.md) is quite simple but I wasted some time fiddling around with serde, and how to deserialize the `MessageBody` which can contain reserved fields plus any other fields for payload.
+
+Initially I had an `enum Content` with 2 variants, one for roll forward and one for rollbacks, but the `MessageBody` deserializer did not like the default layout, so I serialized those `untagged` which unfortunately does not work if there are multiple variants! I ended up with two different `structs` discrimniated by a custom `type` field.
+
+
+
+## 2025-02-07
+
+### Linking spans across stages
+
+In the [Observability ADR](https://github.com/pragma-org/amaru/blob/7bf5c8d2b07557e17e861cc0c27c4d6351371eef/engineering-decision-records/007-observability.md#L1) we advocates for the liberal use of `spans` to record execution traces for all Amaru components. While working on multi-stage consensus I realised the way we are using leads to make each stage its own silo which is reflected in Jaeger UI. It would be much more helpful to be able to trace and display all the steps across various stages.
+
+This was implemented by threading a `Span` structure along each `Stage` which works but is quite inelegant. There should be a way to make that threading transparent to the developer so that one does not have to care to pass it around in messages and could just pull it from the current stage it's in.
+
 ## 2025-02-06
 
 ### Slimer logs for consensus
