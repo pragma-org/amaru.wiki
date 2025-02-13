@@ -1,6 +1,29 @@
+## 2025-02-13
+
+### Weekly simulation testing update (by SA)
+
+I finished documenting the sources of non-determinism in the
+Maelstrom/Jepsen approach and sketched a high-level plan on how to fix
+the problem:
+
+  https://github.com/pragma-org/simulation-testing/blob/main/blog/src/03-simulation-testing-echo-example.md
+
+Other than that I presented what I've done so far at the Amaru demo and
+I reviewed Arnaud's first PR that tries to connect what he has done with
+consensus and I've done with simulation testing.
+
+I also started on the last Maelstrom example: Raft. I had to extend the
+node language with a PRNG (for random sleeps to avoid contention) and a
+way of getting the current time (to set/reset leader election
+deadlines).
+
+Next up I'd like to work on adding a way to report coverage from within
+the SUT, and potentially use that to drive the generation (a la
+coverage-driven fuzzers).
+
 ## 2025-02-10
 
-### Connecting [simulation-testing](https://github.com/pragma-org/simulation-testing) and [amaru](https://github.com/pragma-org/amaru)
+### Connecting [simulation-testing](https://github.com/pragma-org/simulation-testing) and [amaru](https://github.com/pragma-org/amaru) (by AB)
 
 Started work towards connecting simulation testing and amaru, first as a slow but "simple" out-of-process test environment that talks to the SUT through stdin/stdout.
 I have created a new crate with a new executable `amaru-sim` for that purpose, and then spent some time trying to get the ingress part right. The [maelstrom-node](https://github.com/sitano/maelstrom-rust-node) seems quite promising as it contains already types and logic to fly around messages, connect nodes, run various parts asynchronously, etc. The [protocol](https://github.com/jepsen-io/maelstrom/blob/main/doc/protocol.md) is quite simple but I wasted some time fiddling around with serde, and how to deserialize the `MessageBody` which can contain reserved fields plus any other fields for payload.
@@ -11,7 +34,7 @@ Initially I had an `enum Content` with 2 variants, one for roll forward and one 
 
 ## 2025-02-07
 
-### Linking spans across stages
+### Linking spans across stages (by AB)
 
 In the [Observability ADR](https://github.com/pragma-org/amaru/blob/7bf5c8d2b07557e17e861cc0c27c4d6351371eef/engineering-decision-records/007-observability.md#L1) we advocates for the liberal use of `spans` to record execution traces for all Amaru components. While working on multi-stage consensus I realised the way we are using leads to make each stage its own silo which is reflected in Jaeger UI. It would be much more helpful to be able to trace and display all the steps across various stages.
 
@@ -19,7 +42,7 @@ This was implemented by threading a `Span` structure along each `Stage` which wo
 
 ## 2025-02-06
 
-### Slimer logs for consensus
+### Slimer logs for consensus (by AB)
 
 Consensus pipeline has been split in two parts, with ledger's block validation in between, so it now looks like:
 
@@ -47,7 +70,7 @@ While working on this, I also tried to clean up and organise logs and spans in a
 
 ## 2025-02-05
 
-### Consensus <-> Ledger pipeline
+### Consensus <-> Ledger pipeline (by AB)
 
 Started working on implementing block validation in the pipeline of consensus. Currently, the consensus just outputs the result of chain selection from header received (or rollbacks) as an event sent to the ledger, hence the actually validity of the block is not checked. The chain selected should be only considered a _candidate_ until the block is deemed valid, and then the chain can be selected and forwarded to downstrem peers (eg. _followers_).
   * I leave aside the issue of _consensus pipeline_ which speeds up delivery of blocks by making them available to _followers_ _before_ they have been validated, which requires specific conditions to be triggered
