@@ -1,3 +1,88 @@
+## 2025-02-20
+
+### Weekly simulation testing update by SA
+
+Shelved the work on coverage and coverage-guidence for now, because
+with the merger of AB's PR:
+https://github.com/pragma-org/amaru/pull/114/files , the work to combine his
+and my work has taken priority. During the implementors
+[meeting](https://github.com/pragma-org/amaru/discussions/91) we also decided
+to demo something in this regard for the next demo day.
+
+AB mentioned that he still finds the implementation of the test driver
+unclear, so I started thinking about how to document that (it's a natual
+continuation of my previous posts).
+
+We also had a meeting about doing a trial with Antithesis. Seems everybody
+thinks it's a good idea and we'll go ahead with it.
+
+In the light of this, as well as me starting to work more closely with the
+consensus node, I got a question:
+
+  What is the workload (request generator and property) that is supposed to be
+  checked?
+
+In addition, and I raised this in the chat on two occasions: 
+
+  What are the faults under which the above workload is valid?
+
+I'm not saying we need the answer to these questions now, but it would be good
+to start working on defining these things in detail. Note that
+both Jepsen/Maelstrom and Antithesis have the concept of workload and faults,
+so these questions need to be answered if we want to get further with those
+tests.
+
+The current plan for the demo is to use a generator which picks a path through
+a pregenerated "block tree" (because block forging isn't implemented yet) and
+have the property be: the "tip" we end up on is the same as the block we last
+picked in the generator.
+
+This feels a bit off to me, because we are writing a system test without having
+the whole system. Also the clients, making the generated requests, are the
+"block forging" nodes rather than something that looks like a real client (from
+Jepsen's perspective), i.e. something that uses the system as a blackbox (send
+an input and gets an output). The property we are checking is a liveness
+property, but what is it for? Liveness properties are typically there to
+support some safety property. What is the safety property?
+
+I understand that maybe a safety property doesn't make sense at the current
+stage of the implementation (e.g. without "block forging"), but when I asked AB
+to sketch an future scenario when the whole system is implemented: what would
+be a safety property then? I.e. what is a guarantee we can give a client/user
+of the system, which is useful for them to building something useful with. I
+got:
+
+> The core property we need to test for is really the consensus property (or
+> rather properties) the main one being: al honest nodes in the network
+> ultimately converge to the same chain in no more than k blocks given there’s
+> less than 50% adversarial stake
+
+Which again is a liveness property, which by itself seems useless to a
+client/user. Or with other words: given this core property, what minimal use
+case can a client construct?
+
+Compare this with:
+
+  * https://jepsen.io/analyses/tendermint-0-10-2
+    ([comments](https://news.ycombinator.com/item?id=15175984))
+  * https://jepsen.io/analyses/radix-dlt-1.0-beta.35.1
+    ([comments](https://news.ycombinator.com/item?id=30221187))
+
+If you look under "test design" you see that in the Tendermint case the
+workload was a "CAS register" and a "Set of values", these are standard
+workloads that already exist in Jepsen can are shared to test many different
+databases. Or for Radix a sort of "bank account transfer" workload was used,
+which could be translated to the standard "list-append" workload.
+
+On top of the guarantee that we got a working CAS register we can start
+building useful things, i.e. more complicated atomic datastructutres. Or if we
+know that we can transfer funds between accounts withot creating or destroying
+funds in the process, then that's also useful as a basis to build upon.
+
+I don't see what the equivalent in the Amaru case is. Again it doesn't have to
+be possible to run the workload with the current implementation, but where are
+we heading? What workload should eventually be possible to run?
+
 ## 2025-02-13
 
 ### Weekly simulation testing update (by SA)
