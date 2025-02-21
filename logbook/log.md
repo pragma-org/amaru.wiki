@@ -1,3 +1,21 @@
+## 2025-02-21
+
+### Rework of the ouroboros crate (by @KtorZ)
+
+I spent some time between yesterday and today's morning to re-shape a bit the `ouroboros` crate. The name is somewhat of a misnomer because there's quite little about Ouroboros in the end in this crate. Rather, it's (now) focused on three areas:
+
+1. A module wrapping the crypto related to Verifiable Random Functions (VRF)
+2. A module wrapping the crypto related to Key Evolving Signatures (KES)
+3. A module performing different validations on a block header 
+
+The latter is arguably the "ouroboros" part. The previous design was somewhat a bit unclear, instantiating a "BlockValidator" wrapping a block header, and providing a method to validate it on multiple dimensions (valid VRF, KES, certificates + few static checks), dispatching sub-validations to internal functions. 
+
+The rework mainly consisted in exposing those internal functions as the chosen default API, while still providing a top-level `assert_all` entrypoint to bundle all validations together (and choose, for example, to run them in parallel). 
+
+Doing so, I have made the error (1) more granular and scoped by each kind of validation, and (2) more strongly typed, where before they were mostly namespaces with string values. 
+
+Besides, more work than I anticipated went into the vrf and kes modules, which felt somewhat inconsistent and not _idiomatic_. So I've opted to embracing some standard Rust traits such as `From`, `TryFrom`, `AsRef` and `Deref` as the basis for the API. In the end, those modules feel like they shouldn't exist within Amaru but be upstreamed to Pallas and be the default API. 
+
 ## 2025-02-20
 
 ### Weekly simulation testing update (by SA)
