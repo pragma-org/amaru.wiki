@@ -1,3 +1,11 @@
+## 2025-02-25
+
+### Generating chains for testing purposes
+
+* Been working again on a chain generator in `ouroboros-consensus` repository to be used as test data for consensus.
+* I switched to strategy whereby the generator tracks SPOs and all the chains that are generated along they way, indexing produced headers by their slot. The goal is to try to generate _Block trees_ which are an artifact useful to represent the evolution of a chain and potential adversarial behaviour a node has to cope with.
+* Turns out I am having a hard time generating forks longer than 1 block which is a testimony to the robustness of Ouroboros but still annoying. Browsing the consensus code I noticed they actually implemented some chains generator in the context of Genesis, so it should be possible to reuse those for Amaru. This is the direction I will take now as we really need to make progress on this.
+
 ## 2025-02-21
 
 ### Rework of the ouroboros crate (by @KtorZ)
@@ -6,15 +14,15 @@ I spent some time between yesterday and today's morning to re-shape a bit the `o
 
 1. A module wrapping the crypto related to Verifiable Random Functions (VRF)
 2. A module wrapping the crypto related to Key Evolving Signatures (KES)
-3. A module performing different validations on a block header 
+3. A module performing different validations on a block header
 
-The latter is arguably the "ouroboros" part. The previous design was somewhat a bit unclear, instantiating a "BlockValidator" wrapping a block header, and providing a method to validate it on multiple dimensions (valid VRF, KES, certificates + few static checks), dispatching sub-validations to internal functions. 
+The latter is arguably the "ouroboros" part. The previous design was somewhat a bit unclear, instantiating a "BlockValidator" wrapping a block header, and providing a method to validate it on multiple dimensions (valid VRF, KES, certificates + few static checks), dispatching sub-validations to internal functions.
 
-The rework mainly consisted in exposing those internal functions as the chosen default API, while still providing a top-level `assert_all` entrypoint to bundle all validations together (and choose, for example, to run them in parallel). 
+The rework mainly consisted in exposing those internal functions as the chosen default API, while still providing a top-level `assert_all` entrypoint to bundle all validations together (and choose, for example, to run them in parallel).
 
-Doing so, I have made the error (1) more granular and scoped by each kind of validation, and (2) more strongly typed, where before they were mostly namespaces with string values. 
+Doing so, I have made the error (1) more granular and scoped by each kind of validation, and (2) more strongly typed, where before they were mostly namespaces with string values.
 
-Besides, more work than I anticipated went into the vrf and kes modules, which felt somewhat inconsistent and not _idiomatic_. So I've opted to embracing some standard Rust traits such as `From`, `TryFrom`, `AsRef` and `Deref` as the basis for the API. In the end, those modules feel like they shouldn't exist within Amaru but be upstreamed to Pallas and be the default API. 
+Besides, more work than I anticipated went into the vrf and kes modules, which felt somewhat inconsistent and not _idiomatic_. So I've opted to embracing some standard Rust traits such as `From`, `TryFrom`, `AsRef` and `Deref` as the basis for the API. In the end, those modules feel like they shouldn't exist within Amaru but be upstreamed to Pallas and be the default API.
 
 ## 2025-02-20
 
@@ -40,7 +48,7 @@ consensus node, I got a question:
   What is the workload (request generator and property) that is supposed to be
   checked?
 
-In addition, and I raised this in the chat on two occasions: 
+In addition, and I raised this in the chat on two occasions:
 
   What are the faults under which the above workload is valid?
 
@@ -378,7 +386,7 @@ the next demo day and I said I could.
 Otherwise I've been continuing to extend the "node language" to add more
 features that Maelstrom has. This week I added timeouts for RPC calls, periodic
 timers and synchronous RPC calls (this is something that Arnaud also seemed to
-need). 
+need).
 
 To test that these constructs work I implement the Maelstrom examples
 (broadcast, CRDT and key-value store) and run the Maelstrom tests. The
@@ -409,7 +417,7 @@ to keep it as small as possible, break it up in stages and document how to
 implement each stage in about an afternoon. So the idea is that it should be
 possible to port the test library to any other language. But it's also a
 framework in that you can test node written in a different programming language
-via IPC. 
+via IPC.
 
 For example the current
 [prototype](https://github.com/pragma-org/simulation-testing/moskstraumen/)
