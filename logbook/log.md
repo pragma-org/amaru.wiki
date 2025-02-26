@@ -1,3 +1,50 @@
+## 2025-02-26
+
+### Notes on Praos's nonce calculations
+
+#### Ouroboros rolling nonce calculation (@KtorZ)
+
+When applying a block:
+  - Compute the new evolving nonce:
+    - Extract and prefix the block's VRF output with UTF-8 "N" ('N' for Nonce):
+
+      ```
+      tagged_vrf = "N" ++ block.vrf_output
+      ```
+
+    - Compute $η$ (eta) from a range-extension of the tagged VRF output:
+
+      ```
+      eta = blake2b-256(blake2b-256(tagged_vrf))
+      ```
+
+    - Combine eta with the current evolving nonce to obtain the new one:
+
+      ```
+      blake2b-256(block.evolving_nonce ++ eta)
+      ```
+
+  - if `block.slot + randomness_stabilization_window`<sup>1</sup> < `next_epoch.first_slot`
+    - then: Set candidate nonce to newly computed evolving nonce
+    - else: Keep candidate nonce unchanged
+
+> [!NOTE]
+>
+> <details><summary>[1] About randomness stabilization window</summary>
+>
+> The _randomness stabilization window_ corresponds to the number of slots before the next epoch start for which VRF outputs do not contribute to the epoch randomness. This ensures that The randomness for the leader election is somewhat stable when the epoch start (such that an adversary attempting to game the randomness at the end of an epoch cannot influence the schedule for the next epoch).
+>
+> In Conway onwards, its value is set to: $\lceil\frac{4 \cdot k}{f}\rceil$ ($=$ 172800 slots (48h) on Mainnet).
+>
+> From Shelley to Babbage, this value was set to $\lceil\frac{3 \cdot k}{f}\rceil$
+> </details>
+>
+> <details><summary>[2] About LABNonce</summary>
+> The Haskell's consensus also keep track and rotate a thing called 'LABNonce' where LAB stands for 'Last Applied Block'. It corresponds to the (blake2b-256) hash of the <i>previous/parent block header hash</i> of the last applied block. This however seems to be unused. The only occurence of usage found lies in the cardano-ledger codebase where the value is emitted as part of a <code>TicknEnv</code> event occuring on epoch change.
+> <br/>
+> This event isn't consumed by the ledger or consensus, and since it is part of a private API (i.e. non-available to client applications), the only other known consumer of this API is cardano-db-sync, which makes no use of the <code>TicknEnv</code> event whatsoever. So, in all likelihood this is, in fact, properly unused.
+> </details>
+
 ## 2025-02-25
 
 ### Generating chains for testing purposes
