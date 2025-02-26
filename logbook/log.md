@@ -2,8 +2,7 @@
 
 ### Notes on Praos's nonce calculations (@KtorZ)
 
-When applying a block:
-  - Compute the new evolving nonce:
+- When applying a block, we must compute the new evolving nonce:
     - Extract and prefix the block's VRF output with UTF-8 "N" ('N' for Nonce):
 
       ```
@@ -13,18 +12,30 @@ When applying a block:
     - Compute $η$ (eta) from a range-extension of the tagged VRF output:
 
       ```
-      eta = blake2b-256(blake2b-256(tagged_vrf))
+      eta = blake2b_256(blake2b_256(tagged_vrf))
       ```
 
     - Combine eta with the current evolving nonce to obtain the new one:
 
       ```
-      blake2b-256(block.evolving_nonce ++ eta)
+      blake2b_256(block.evolving_nonce ++ eta)
       ```
 
-  - if `block.slot + randomness_stabilization_window`<sup>1</sup> < `next_epoch.first_slot`
-    - then: Set candidate nonce to newly computed evolving nonce
-    - else: Keep candidate nonce unchanged
+  - If `block.slot + randomness_stabilization_window`<sup>1</sup> < `next_epoch.first_slot`
+    - then: set candidate nonce to newly computed evolving nonce
+    - else: keep candidate nonce unchanged
+
+  - Retain the block header's *ancestor* hash<sup>2</sup>.
+
+- When crossing an epoch boundary, the final epoch nonce can be computed from:
+    - the candidate nonce; and
+    - the blake2b-256 hash digest of last block's ancestor header from two epochs ago.
+
+  If we refer to the current epoch as `e`, then we have roughly:
+
+  ```
+  nonce(e) = blake2b_256(candidate_nonce(e - 1) | blake2b_256(last_block(e - 2).ancestor.header))
+  ```
 
 > [!NOTE]
 >
@@ -38,9 +49,9 @@ When applying a block:
 > </details>
 >
 > <details><summary>[2] About LABNonce</summary>
-> The Haskell's consensus also keep track and rotate a thing called 'LABNonce' where LAB stands for 'Last Applied Block'. It corresponds to the (blake2b-256) hash of the <i>previous/parent block header hash</i> of the last applied block. This however seems to be unused. The only occurence of usage found lies in the cardano-ledger codebase where the value is emitted as part of a <code>TicknEnv</code> event occuring on epoch change.
-> <br/><br/>
-> This event isn't consumed by the ledger or consensus, and since it is part of a private API (i.e. non-available to client applications), the only other known consumer of this API is cardano-db-sync, which makes no use of the <code>TicknEnv</code> event whatsoever. So, in all likelihood this is, in fact, properly unused.
+> The Haskell's consensus also keep track and rotate a thing called 'LABNonce' where LAB stands for 'Last Applied Block'. It corresponds to the (blake2b-256) hash of the *previous/parent block header hash* of the last applied block. This nonce is only when crossing the _next_ epoch boundary, combined with the candidate nonce for the epoch that just ended.
+>
+> Technically, we only need the hash of the ancestor of the last block of the previous epoch; but we can't know in advance which block is going to be the last. So in practice, we keep a rolling hash around which we then fix at the epoch boundary (i.e. when the current epoch changes, indicating that we processed the last block of the previous epoch).
 > </details>
 
 ## 2025-02-25
