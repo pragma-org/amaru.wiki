@@ -1,8 +1,6 @@
 ## 2025-02-26
 
-### Notes on Praos's nonce calculations
-
-#### Ouroboros rolling nonce calculation (@KtorZ)
+### Notes on Praos's nonce calculations (@KtorZ)
 
 When applying a block:
   - Compute the new evolving nonce:
