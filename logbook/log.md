@@ -39,7 +39,7 @@ When applying a block:
 >
 > <details><summary>[2] About LABNonce</summary>
 > The Haskell's consensus also keep track and rotate a thing called 'LABNonce' where LAB stands for 'Last Applied Block'. It corresponds to the (blake2b-256) hash of the <i>previous/parent block header hash</i> of the last applied block. This however seems to be unused. The only occurence of usage found lies in the cardano-ledger codebase where the value is emitted as part of a <code>TicknEnv</code> event occuring on epoch change.
-> <br/>
+> <br/><br/>
 > This event isn't consumed by the ledger or consensus, and since it is part of a private API (i.e. non-available to client applications), the only other known consumer of this API is cardano-db-sync, which makes no use of the <code>TicknEnv</code> event whatsoever. So, in all likelihood this is, in fact, properly unused.
 > </details>
 
