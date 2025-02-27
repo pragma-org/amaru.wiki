@@ -1,3 +1,26 @@
+## 2025-02-27
+
+### Weekly simulation testing update (by SA)
+
+The highlight of the week is that I finished documenting how the main loop in
+the simulator
+[works](https://github.com/pragma-org/simulation-testing/blob/main/blog/dist/04-simulation-testing-main-loop.md).
+
+I also started a
+[discussion](https://github.com/pragma-org/amaru/discussions/120) about what
+the workload (client requests and properties) of the system is supposed to be.
+Since there doesn't seem to be a clear answer to this question yet, this is
+likely what I'll work on documenting next.
+
+I also stumbled across a
+[post](https://building-systems.xyz/deterministic-testing-next-steps/) about
+simulation testing in Rust, where somebody claims that using the "sans-io"
+technique is key. I don't fully understand sans-io, and the link that the posts
+refers to doesn't explain it too well imo. Here's another
+[post](https://www.sminez.dev/socrates-is-a-state-machine/) that does a
+better job, but i still can't tell what exactly this would simplify/endable in
+a simulator?
+
 ## 2025-02-26
 
 ### Notes on Praos's nonce calculations (@KtorZ)
