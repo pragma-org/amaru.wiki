@@ -1,6 +1,6 @@
 ## 2025-02-28
 
-### VRF update (by Pawel Jakubas)
+### VRF update (by @paweljakubas)
 
 Researched the peculiarities of both versions (`Praos` and `PraosBatchCompat`) in cardano-base. Created PR in cardano-base aiming to create golden tests for both VRFs -> https://github.com/IntersectMBO/cardano-base/pull/519 
 Also checked the implementations of them in the context of draft they were based on: ver03 and ver13 for `Praos` and `PraosBatchCompat`, respectively.
