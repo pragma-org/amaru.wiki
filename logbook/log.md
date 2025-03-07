@@ -1,5 +1,132 @@
 ## 2025-03-07
 
+### Continuous end-to-end tests against PreProd
+
+We've spent some time this week to setup an integration environment for end-to-end tests. The main motivation was to ensure we could automate the snapshots checks that are the primary validation mechanism for the ledger state. The challenge being that those snapshot tests demand to run Amaru against the PreProd network for a few epochs, and then run the tests using the snapshots produced while syncing with the network.
+
+#### Instrumenting Amaru
+
+There's no out-of-the-box way to run Amaru for a fixed time or until a specific event, but thanks to JSON traces being readily available, we can instrument Amaru to do just that with a couple of lines of bash.
+
+```bash
+AMARU_TRACE="amaru=debug" cargo run -- --with-json-traces daemon --peer-address=$AMARU_PEER_ADDRESS --network=preprod | while read line; do
+  EVENT=$(echo $line | jq -r '.fields.message' 2>/dev/null)
+  SPAN=$(echo $line | jq -r '.spans[0].name' 2>/dev/null)
+  if [ "$EVENT" == "exit" ] && [ "$SPAN" == "snapshot" ]; then
+    EPOCH=$(echo $line | jq -r '.spans[0].epoch' 2>/dev/null)
+    if [ "$EPOCH" == "$TARGET_EPOCH" ]; then
+      echo "Target epoch reached, stopping the process."
+      pkill -INT -P $$
+      break
+    fi
+  fi
+done
+```
+
+#### Setting up a local peer
+
+The second challenge we faced was to get a reliable and fast-enough connection to a (Haskell) cardano-node to synchronize from. While there are public peers that are available, they are heavily rate-limited and synchronizing the dozen of epochs required by the test scenario would make the test _too slow_.
+
+So instead, we've decided to synchronize from a local node, running in a container. To work, this however requires the node to be _somewhat synchronized_. This being a recurring problem of any client application wanting to perform e2e tests, we've re-used [an existing solution](https://github.com/CardanoSolutions/gh-action-cardano-node-ogmios-docker-sync) to synchronize a node in a [nightly workflow](https://github.com/pragma-org/amaru/blob/main/.github/workflows/NightlySynchronization.yml):
+
+```yaml
+uses: CardanoSolutions/gh-action-cardano-node-ogmios-docker-sync@v1.2.2
+with:
+  db-dir: ${{ runner.temp }}/db-${{ matrix.network }}
+  network: ${{ matrix.network }}
+  version: ${{ matrix.ogmios_version }}_${{ matrix.cardano_node_version }}
+  synchronization-level: ${{ inputs.synchronization-level || 1 }}
+```
+
+To make all of this work, we've used a few tricks:
+
+1. We've used Github caches to avoid having to re-synchronize the node on each test run. Instead, we have cron job running twice a day that refresh a cache. The cache is then used by tests in a read-only fashion:
+
+   ```yaml
+   id: cache
+   uses: actions/cache@v4
+   with:
+     path: ${{ runner.temp }}/db-${{ matrix.network }}
+     key: cardano-node-ogmios-${{ matrix.network }}
+     restore-keys: |
+       cardano-node-ogmios-${{ matrix.network }}
+   ```
+
+2. Github has some restrictions regarding cache accesses, but they _can_ be re-used across workflows. The cache's restore-key must obviously match on the consumer workflow, but also the _path_ into which the cache is being downloaded. Somehow, the output path is part of the cache invalidation strategy.
+
+3. Running a containerized (Haskell) cardano-node is _relatively easy_ once one knows what the right options are and where to find configuration files.
+
+   ```bash
+   docker pull ghcr.io/intersectmbo/cardano-node:${{ matrix.cardano_node_version }}
+   make HASKELL_NODE_CONFIG_DIR=cardano-node-config NETWORK=${{ matrix.network }} download-haskell-config
+   docker run -d --name cardano-node \
+     -v ${{ runner.temp }}/db-${{ matrix.network }}:/db \
+     -v ${{ runner.temp }}/ipc:/ipc \
+     -v ./cardano-node-config:/config \
+     -v ./cardano-node-config:/genesis \
+     -p 3001:3001 \
+     ghcr.io/intersectmbo/cardano-node:${{ matrix.cardano_node_version }} run \
+       --config /config/config.json \
+       --database-path /db \
+       --socket-path /ipc/node.socket \
+       --topology /config/topology.json
+   ```
+
+4. There are some limits to both the maximum cache storage available per repository (10GB) and the Github runner _hardware requirements_, in particular with the available filesystem space (14GB). On PreProd, the node database weights already around 11GB, leaving little space for (1) growth and (2) the rest of the build (e.g. cargo dependencies). Plus, it creates needlessly large caches that are also slow(er) to download and uncompress. Since Amaru doesn't do full chain-sync, we can actually operate from a _partial immutable database_ by removing immutable chunks that are past a certain point (roughly everything before chunk 3150). This saves us about 8GB:
+
+   ```bash
+   name: prune node db
+   shell: bash
+   working-directory: ${{ runner.temp }}/db-${{ matrix.network }}
+   run: |
+     rm -f immutable/00*.chunk immutable/01*.chunk immutable/02*.chunk immutable/030*.chunk
+   ```
+
+#### Bootstrapping Amaru
+
+As the README shows, bootstrapping Amaru is becoming more and more complicated. To ease the setup, we've computed each of the bootstrapping steps in [a Makefile](https://github.com/pragma-org/amaru/blob/main/Makefile), which comes in handy to define the Github workflow. A nice "help" is shown by default on `make`:
+
+```
+❯ make
+Targets:
+  bootstrap: Bootstrap the node
+  dev: Compile and run for development with default options
+  download-haskell-config: Download Cardano Haskell configuration for $NETWORK
+  import-headers: Import headers from $AMARU_PEER_ADDRESS for demo
+  import-nonces: Import PreProd nonces for demo
+  import-snapshots: Import PreProd snapshots for demo
+  snapshots: Download snapshots
+
+Configuration:
+  AMARU_PEER_ADDRESS ?= 127.0.0.1:3000
+  HASKELL_NODE_CONFIG_DIR ?= cardano-node-config
+  HASKELL_NODE_CONFIG_SOURCE := https://book.world.dev.cardano.org/environments
+  NETWORK ?= preprod
+```
+
+#### Running snapshot tests in parallel
+
+The last piece to the puzzle was to get the snapshot tests runnable in parallel since this is what `cargo test` typically does. The issue is how each test depends on 2 on-disk snapshots, and thus may open concurrent conflicting connections to the same store, causing the tests to fail arbitrarily. So instead, we know maintain a "pool" of re-usable read-only connections in a thread-safe manner, which ensures that tests can be invoked in any order, with non-conflicting ones even running in parallel:
+
+```rs
+pub static CONNECTIONS: LazyLock<Mutex<BTreeMap<Epoch, Arc<RocksDB>>>> =
+    LazyLock::new(|| Mutex::new(BTreeMap::new()));
+
+fn db(epoch: Epoch) -> Arc<impl Snapshot + Send + Sync> {
+    let mut connections = CONNECTIONS.lock().unwrap();
+    connections
+        .entry(epoch)
+        .or_insert_with(|| {
+            Arc::new(
+                RocksDB::for_epoch_with(&LEDGER_DB, epoch).unwrap_or_else(|_| {
+                    panic!("Failed to open ledger snapshot for epoch {}", epoch)
+                }),
+            )
+        })
+        .clone()
+}
+```
+
 ### Weekly simulation testing update (by SA)
 
 I started working on connecting the simulation testing work with Amaru.
