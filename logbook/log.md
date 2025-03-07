@@ -1,3 +1,34 @@
+## 2025-03-07
+
+### Weekly simulation testing update (by SA)
+
+I started working on connecting the simulation testing work with Amaru.
+
+So far I got: given AB's prefabricated chain.json block tree, I can
+produce a sequence of sync protocol calls (Fwd and Bwd requests, where Bwd
+requests are issued when we reach deadends in the tree and there's a
+possibility to backtrack). These calls are not actually made against the Amaru
+node yet, since that functionality isn't working yet.
+
+Initially my plan was to do this in Clojure using Maelstrom, but given that the
+outcome of the
+[discussion](https://github.com/pragma-org/amaru/discussions/120) last week is
+that there's no "normal" workload to speak of at the moment, I opted for doing
+it in Haskell and use the simulation testing prototype (Moskstraumen) instead,
+since this gives us more flexibility to do "special" workloads if necessary.
+
+There's some glue code still needed to connect the tests and the Amaru node,
+but all the pieces are there. My plan is to start with the Amaru echo example,
+since that passes the Maelstrom tests and therefore it should also be able to
+pass the Moskstraumen tests. That will prove that all the glue works, and then
+whenever the Amaru sync protocol works we can trivially add that to the test
+suite.
+
+I also discussed with AB about future steps, which include generalsing to
+multiple clients walking the block tree, partitions that can be simulated by
+clients stopping to send messages, and correctness criteria in terms of slots.
+But this is all still a bit abstract.
+
 ## 2025-02-28
 
 ### VRF update (by @paweljakubas)
