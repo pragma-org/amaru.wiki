@@ -1,3 +1,21 @@
+## 2025-03-10
+
+### Fake stake distribution
+
+In order to be able to test the consensus pipeline, whether inside a simulated environment, with Moskstraumen/Maelstrom driver connected to stdin/stdout, or jepsen, with synthetic workload representing various possible scenarios, we need to be able to provide a _test double_ for:
+
+1. the `HasStakeDistribution` interface which is used to validate headers
+2. the ledger stage which receives blocks to validate
+3. the block fetch stage which calls upstream server(s) to retrieve the header's body once it's been validated.
+
+Today I implemented the stake distribution part: The simulator takes a path to a stake distribution file containing data about the known stake pools, generated from Haskell code that's also used to generate the _block tree_ we'd be testing the consensus with. Took me some time to get up to speed again and reconcile the work-in-progress branch I had, but finally nailed it down. I got hit by a mistake I made in the Haskell side: The `PoolId`  was not serialised correctly, I was actually serializing the VRF Cold key hash. This became obvious when I tried to lookup the pool on the Rust side from the `PoolId`: The `PoolId` is a 28 bytes long hash, whereas the VRF Key hash is 32 bytes! I know I should have written a proper roundtrip property: _Always implement FromJSON/ToJSON together_ to ensure consistency of your represenation.
+
+Next steps:
+
+1. fix the chain selector creation process, in order to be able to start from `Genesis`, which is not currently possible as we expect a concrete `Header` resolved from a `Point`
+2. move the block fetching part out of the way, into its own stage, in order to be able to fake it too.
+3. connect to SA's tester :rocket:
+
 ## 2025-03-07
 
 ### Continuous end-to-end tests against PreProd
@@ -160,7 +178,7 @@ But this is all still a bit abstract.
 
 ### VRF update (by @paweljakubas)
 
-Researched the peculiarities of both versions (`Praos` and `PraosBatchCompat`) in cardano-base. Created PR in cardano-base aiming to create golden tests for both VRFs -> https://github.com/IntersectMBO/cardano-base/pull/519 
+Researched the peculiarities of both versions (`Praos` and `PraosBatchCompat`) in cardano-base. Created PR in cardano-base aiming to create golden tests for both VRFs -> https://github.com/IntersectMBO/cardano-base/pull/519
 Also checked the implementations of them in the context of draft they were based on: ver03 and ver13 for `Praos` and `PraosBatchCompat`, respectively.
 
 I have also taken those generated test vectors from cardano-base and incorporated in `txpipe/vrf` repo -> https://github.com/txpipe/vrf/pull/3
