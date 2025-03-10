@@ -1,6 +1,6 @@
 ## 2025-03-10
 
-### Fake stake distribution
+### Fake stake distribution [[#140]](https://github.com/pragma-org/amaru/pull/140)
 
 In order to be able to test the consensus pipeline, whether inside a simulated environment, with Moskstraumen/Maelstrom driver connected to stdin/stdout, or jepsen, with synthetic workload representing various possible scenarios, we need to be able to provide a _test double_ for:
 
