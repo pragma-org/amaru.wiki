@@ -1,3 +1,69 @@
+## 2025-03-11
+
+### Completing workable simulator
+
+I was able to do a first run of the `simulator` driven by Moskstraumen 🚀
+However it seems the executable is crashing and the output is not very clear:
+
+```
+% RUST_BACKTRACE=1 cabal run blackbox-test -- /Users/arnaud/projects/amaru/amaru/./target/debug/simulator amaru 1 --peer-address=127.0.0.1:3000  --stake-distribution-file data/stake.json
+
+thread 'thread 'mainmain' panicked at ' panicked at simulation/amaru-sim/src/bin/amaru-sim/simulator.rssimulation/amaru-sim/src/bin/amaru-sim/simulator.rs::99:29:
+unable to open chain store at ./chain.dbthread '
+main' panicked at simulation/amaru-sim/src/bin/amaru-sim/simulator.rs:thread 'main99' panicked at :29:
+unable to open chain store at ./chain.db
+99simulation/amaru-sim/src/bin/amaru-sim/simulator.rs::29:
+unable to open chain store at ./chain.db
+stack backtrace:
+99:29:
+unable to open chain store at ./chain.db
+stack backtrace:
+stack backtrace:
+stack backtrace:
+   0: _rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: simulator::simulator::bootstrap
+   3: tokio::runtime::park::CachedParkThread::block_on
+   4: tokio::runtime::context::runtime::enter_runtime
+   5: tokio::runtime::runtime::Runtime::block_on
+   6: simulator::main
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+   0: _rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: simulator::simulator::bootstrap
+   3: tokio::runtime::park::CachedParkThread::block_on
+   4: tokio::runtime::context::runtime::enter_runtime
+   5: tokio::runtime::runtime::Runtime::block_on
+   6: simulator::main
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+   0: _rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: simulator::simulator::bootstrap
+   3: tokio::runtime::park::CachedParkThread::block_on
+   4: tokio::runtime::context::runtime::enter_runtime
+   5: tokio::runtime::runtime::Runtime::block_on
+   6: simulator::main
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+   0: _rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: simulator::simulator::bootstrap
+   3: tokio::runtime::park::CachedParkThread::block_on
+   4: tokio::runtime::context::runtime::enter_runtime
+   5: tokio::runtime::runtime::Runtime::block_on
+   6: simulator::main
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+blackbox-test: fd:5: Data.ByteString.hGetLine: end of file
+{"timestamp":"2025-03-11T17:43:07.629613Z","level":"INFO","fields":{"message":"stage bootstrap ok"},"target":"gasket::runtime","span":{"stage":"pull","name":"stage"},"spans":[{"stage":"pull","name":"stage"}]}
+{"timestamp":"2025-03-11T17:43:07.629641Z","level":"INFO","fields":{"message":"switching stage phase","prev_phase":"Bootstrap","next_phase":"Working"},"target":"gasket::runtime","span":{"stage":"pull","name":"stage"},"spans":[{"stage":"pull","name":"stage"}]}
+...
+```
+
+It does not crash when running standalone and is able to open the DB, so unsure what's going on here. Perhaps something with process control, or the way tokio is initialized? But that seems weird... Next step: Try to just wrap the executable from Haskell side and sned it canned messages. There's probably a need for some integration test on the simulator side.
+
+I also bit the bullet and implemented a change in `chain_selector` to allow having `Genesis` or `Origin` as the `tip` of the chain selection which will mostly be the case, at least initially, for simulations. This rippled all over the chain selection process but did entail drastic refactorings, and lead me to some nice refactoring of the [`find_best_chain`](https://github.com/pragma-org/amaru/blob/032eca86e3320a7390586425073c829b50b12bfd/crates/amaru-consensus/src/consensus/chain_selection.rs#L317) function which was the only place where handling `Genesis` was slightly annoying.
+
+Interestingly, Haskell node has a dedicated type `WithOrigin` isomorphic to `Maybe` that's used every to wrap types that don't exist at `Genesis`. Perhaps something we should consider?
+
 ## 2025-03-10
 
 ### Fake stake distribution [[#140]](https://github.com/pragma-org/amaru/pull/140)
@@ -499,6 +565,79 @@ In other words, the chain selection pipeline must be _transactional_: a failure 
 An obvious option is to share some state between the various stages and have a downstream failure modify the changes to the state that happened before. This won't work if the steps are run in parallel and will only lead to race conditions and concurrency bugs. In Haskell this issue is solved by working with _Software Transactional Memory_ effects, but we don't have that available here!
 
 ## 2025-01-24
+
+### Some notes on Consensus design
+
+Like the rest of Amaru, the consensus is structured as as [gasket](https://lib.rs/crates/gasket) stage leveraging Rust's asynchronous programming model and [tokio](https://lib.rs/crates/tokio) reference implementation. Conceptually, a gasket _Stage_ is part of pipeline that acts upon messages from an upstream component and sends messages to a downstream component.
+
+Here is the current structure of pipeline for consensus, illustrated with simple example of a `RollForward` denoting a new header received from a peer:
+
+```mermaid
+
+sequenceDiagram
+   pull ->> consensus : RollForward
+   consensus ->> header_validation : validate header
+   header_validation -->> consensus : ok
+   consensus ->> consensus : chain selection
+   consensus ->> fetch : fetch block
+   fetch -->> consensus : block
+   consensus ->> ledger : forward block
+```
+
+The following diagram represents a simplified version of the various "objects" involved and their interactions:
+
+```mermaid
+
+classDiagram
+   class Consensus
+   link Consensus "https://github.com/pragma-org/amaru/blob/ef2f176e1dadb285a955aac5abb52210232d51d4/crates/amaru/src/consensus/mod.rs#L38" "Link to code"
+   class ChainSelector
+   link ChainSelector "https://github.com/pragma-org/amaru/blob/ef2f176e1dadb285a955aac5abb52210232d51d4/crates/amaru/src/consensus/chain_selection.rs#L56" "Link to code"
+   class HeaderValidation
+   link HeaderValidation "https://github.com/pragma-org/amaru/blob/ef2f176e1dadb285a955aac5abb52210232d51d4/crates/amaru/src/consensus/header_validation.rs#L17" "Link to code"
+   class Ledger
+   class ChainStore {
+     <<interface>>
+   }
+   link ChainStore "https://github.com/pragma-org/amaru/blob/7e67a10e3f547154c4705947762faeb85d445770/crates/amaru/src/consensus/store.rs#L25" "Link to code"
+   class Peer
+   link Peer "https://github.com/pragma-org/amaru/blob/7e67a10e3f547154c4705947762faeb85d445770/crates/amaru/src/consensus/peer.rs#L22" "Link to code"
+   class Fragment {
+      Peer peer
+      Header anchor
+      List[Header] headers
+   }
+   link Fragment "https://github.com/pragma-org/amaru/blob/7e67a10e3f547154c4705947762faeb85d445770/crates/amaru/src/consensus/chain_selection.rs#L14" "Link to code"
+   class Header {
+      <<interface>>
+   }
+   link Header "https://github.com/pragma-org/amaru/blob/7e67a10e3f547154c4705947762faeb85d445770/crates/amaru/src/consensus/header.rs#L10" "Link to code"
+   class PeerSession
+   link PeerSession "https://github.com/pragma-org/amaru/blob/7e67a10e3f547154c4705947762faeb85d445770/crates/amaru/src/consensus/peer.rs#L22" "Link to code"
+
+   Consensus --> PeerSession
+   Consensus --> HeaderValidation
+   HeaderValidation --> Ledger
+   Consensus *-- ChainSelector
+   ChainSelector "1" --> "*" Fragment
+   Fragment --> Peer
+   Fragment --> "*" Header
+   Consensus --> ChainStore
+```
+
+### Limitations
+
+There are a lot of limitations and missing features we'll need to address in the short-term. This is non exhaustive and just lists the most glaring ones.
+
+* ChainDB is not part of chain selection logic which it should
+* Node does not expose ChainSync so cannot be followed
+* Chain DB does not store block bodies, which it should if it must serves BlockFetch
+* Node is configured with a single peer, which obviously does not exert any kind of chain selection logic
+* No validation is actually performed on the headers. It requires the nonce and accurate stake distribution we need to pull from the ledger, which we don't have yet.
+* No considerations of security and adversarial behaviour from peers is being taken care of. This will require bi-directional interactions between the network and consensus layers in order to notify the former about misbehaviours and penalise those peers.
+* BlockFetch logic and block validation is wrong
+* Interface with the ledger needs to be revisited in order to minimise interactions: The header validaiton only needs stake distribution and updated nonces once per epoch
+* ...
 
 ### Weekly simulation testing update (by SA)
 
