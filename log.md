@@ -2,6 +2,7 @@
 
 | Entry                                                                       | Keywords                                                                                          |
 |-----------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
+| [June](https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9006)      | -                                                                                                 |
 | [May](https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9005)      | -                                                                                                 |
 | [April](https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9004)    | `Simulation Testing`, `Deterministic Pipeline`, `Radicle`, `VRF / KES`, `Voting Stake` |                                                                                                 |
 | [March](https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9003)    | `Simulation Testing`, `Deterministic Runtime`, `Stake Distribution`, `Ledger Validation`, `DReps` |
