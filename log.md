@@ -2,7 +2,7 @@
 
 | Entry                                                                        | Keywords                                                                                                            |   |
 |------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------|---|
-| [September](https://github.com/pragma-org/amaru/wiki/log-::-2025-09) | -                                                                                                                   |   |
+| [September](https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9009) | -                                                                                                                   |   |
 | [August](https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9008)    | `Chain selection`, `Pure stage`, `Networking`                                                                       |   |
 | [June](https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9006)      | `Actor Mailbox`, `Consensus Metrics`, `Simulation Scheduler`, `P2P Networking`, `Node Bootstrapping`                |   |
 | [May](https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9005)       | `Block Storage`, `Stage Execution Graph`, `Simulation Testing`, `Deterministic Pipeline`, `Governance Ratification` |   |
