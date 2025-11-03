@@ -1,8 +1,10 @@
 ## 2025
 
 | Entry         | Keywords                                                                                                            |
-| -------       | ----------                                                                                                          |
-| [September][] | -                                                                                                                   |
+|---------------|---------------------------------------------------------------------------------------------------------------------|
+| [November][]  | -                                                                                                                   |
+| [October][]   | `Simulation`, `Network resilience`, `Performance`                                                                   |
+| [September][] | `Testnet`, `Governance rules`                                                                                       |
 | [August][]    | `Chain Sync`, `Chain Selection`, `Pure Stage`, `Stage Graph`, `P2P Networking`                                      |
 | [June][]      | `Actor Mailbox`, `Consensus Metrics`, `Simulation Scheduler`, `P2P Networking`, `Node Bootstrapping`                |
 | [May][]       | `Block Storage`, `Stage Execution Graph`, `Simulation Testing`, `Deterministic Pipeline`, `Governance Ratification` |
@@ -11,6 +13,8 @@
 | [February][]  | `VRF`, `Praos Nonce`, `Ouroboros`, `Chain Generation`, `Simulation Testing`                                         |
 | [January][]   | `Consensus`, `Gasket`, `Simulation Testing`, `Deterministic Event Loop`, `SEDA / Disruptor`                         |
 
+[November]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9011
+[October]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9010
 [September]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9009
 [August]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9008
 [June]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9006
