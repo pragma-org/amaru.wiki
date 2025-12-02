@@ -2,7 +2,8 @@
 
 | Entry         | Keywords                                                                                                            |
 |---------------|---------------------------------------------------------------------------------------------------------------------|
-| [November][]  | -                                                                                                                   |
+| [December][]  | -                                                                                                                   |
+| [November][]  | `Tx Submission Protocol`, `Simulation and replay`, `Chain selection`, `Peer selection`.                             |
 | [October][]   | `Simulation`, `Network resilience`, `Performance`                                                                   |
 | [September][] | `Testnet`, `Governance rules`                                                                                       |
 | [August][]    | `Chain Sync`, `Chain Selection`, `Pure Stage`, `Stage Graph`, `P2P Networking`                                      |
@@ -13,6 +14,7 @@
 | [February][]  | `VRF`, `Praos Nonce`, `Ouroboros`, `Chain Generation`, `Simulation Testing`                                         |
 | [January][]   | `Consensus`, `Gasket`, `Simulation Testing`, `Deterministic Event Loop`, `SEDA / Disruptor`                         |
 
+[December]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9012
 [November]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9011
 [October]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9010
 [September]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9009
