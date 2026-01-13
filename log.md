@@ -1,35 +1,35 @@
 ## 2026
 
-| Entry         | Keywords                                                                                                            |
-|---------------|---------------------------------------------------------------------------------------------------------------------|
-| [January-2026][]  | -                                                                                                                   |
+| Entry              | Keywords                                                                                                              |
+| ---------------    | --------------------------------------------------------------------------------------------------------------------- |
+| [January][2026-01] | -                                                                                                                     |
 
-[January-2026]: https://github.com/pragma-org/amaru/wiki/log-::-2026%E2%80%9001
+[2026-01]: https://github.com/pragma-org/amaru/wiki/log-::-2026%E2%80%9001
 
 ## 2025
 
-| Entry         | Keywords                                                                                                            |
-|---------------|---------------------------------------------------------------------------------------------------------------------|
-| [December-2025][]  | -                                                                                                                   |
-| [November-2025][]  | `Tx Submission Protocol`, `Simulation and replay`, `Chain selection`, `Peer selection`.                             |
-| [October-2025][]   | `Simulation`, `Network resilience`, `Performance`                                                                   |
-| [September-2025][] | `Testnet`, `Governance rules`                                                                                       |
-| [August-2025][]    | `Chain Sync`, `Chain Selection`, `Pure Stage`, `Stage Graph`, `P2P Networking`                                      |
-| [June-2025][]      | `Actor Mailbox`, `Consensus Metrics`, `Simulation Scheduler`, `P2P Networking`, `Node Bootstrapping`                |
-| [May-2025][]       | `Block Storage`, `Stage Execution Graph`, `Simulation Testing`, `Deterministic Pipeline`, `Governance Ratification` |
-| [April-2025][]     | `Simulation Testing`, `Deterministic Pipeline`, `Radicle`, `VRF / KES`, `Voting Stake`                              |
-| [March-2025][]     | `Simulation Testing`, `Deterministic Runtime`, `Stake Distribution`, `Ledger Validation`, `DReps`                   |
-| [February-2025][]  | `VRF`, `Praos Nonce`, `Ouroboros`, `Chain Generation`, `Simulation Testing`                                         |
-| [January-2025][]   | `Consensus`, `Gasket`, `Simulation Testing`, `Deterministic Event Loop`, `SEDA / Disruptor`                         |
+| Entry                | Keywords                                                                                                              |
+| ---------------      | --------------------------------------------------------------------------------------------------------------------- |
+| [December][2025-12]  | `Mini-Protocols`, `Pure-Stage`, `Tx Submission`, `ChainSync`, `NetworkResource / Mempool`                             |
+| [November][2025-11]  | `Tx Submission Protocol`, `Simulation and replay`, `Chain selection`, `Peer selection`.                               |
+| [October][2025-10]   | `Simulation`, `Network resilience`, `Performance`                                                                     |
+| [September][2025-09] | `Testnet`, `Governance rules`                                                                                         |
+| [August][2025-08]    | `Chain Sync`, `Chain Selection`, `Pure Stage`, `Stage Graph`, `P2P Networking`                                        |
+| [June][2025-06]      | `Actor Mailbox`, `Consensus Metrics`, `Simulation Scheduler`, `P2P Networking`, `Node Bootstrapping`                  |
+| [May][2025-05]       | `Block Storage`, `Stage Execution Graph`, `Simulation Testing`, `Deterministic Pipeline`, `Governance Ratification`   |
+| [April][2025-04]     | `Simulation Testing`, `Deterministic Pipeline`, `Radicle`, `VRF / KES`, `Voting Stake`                                |
+| [March][2025-03]     | `Simulation Testing`, `Deterministic Runtime`, `Stake Distribution`, `Ledger Validation`, `DReps`                     |
+| [February][2025-02]  | `VRF`, `Praos Nonce`, `Ouroboros`, `Chain Generation`, `Simulation Testing`                                           |
+| [January][2025-01]   | `Consensus`, `Gasket`, `Simulation Testing`, `Deterministic Event Loop`, `SEDA / Disruptor`                           |
 
-[December-2025]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9012
-[November-2025]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9011
-[October-2025]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9010
-[September-2025]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9009
-[August-2025]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9008
-[June-2025]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9006
-[May-2025]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9005
-[April-2025]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9004
-[March-2025]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9003
-[February-2025]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9002
-[January-2025]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9001
+[2025-12]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9012
+[2025-11]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9011
+[2025-10]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9010
+[2025-09]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9009
+[2025-08]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9008
+[2025-06]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9006
+[2025-05]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9005
+[2025-04]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9004
+[2025-03]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9003
+[2025-02]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9002
+[2025-01]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9001
