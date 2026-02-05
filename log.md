@@ -2,7 +2,8 @@
 
 | Entry              | Keywords                                                                                                              |
 | ---------------    | --------------------------------------------------------------------------------------------------------------------- |
-| [January][2026-01] | `OTEL`, `ZK`                                                                                                                     |
+| [February][2026-02] |                                                                                                                     |
+| [January][2026-01] | `OTEL`, `ZK`                                                                                                                     
 
 [2026-01]: https://github.com/pragma-org/amaru/wiki/log-::-2026%E2%80%9001
 
@@ -22,6 +23,7 @@
 | [February][2025-02]  | `VRF`, `Praos Nonce`, `Ouroboros`, `Chain Generation`, `Simulation Testing`                                           |
 | [January][2025-01]   | `Consensus`, `Gasket`, `Simulation Testing`, `Deterministic Event Loop`, `SEDA / Disruptor`                           |
 
+[2026-02]: https://github.com/pragma-org/amaru/wiki/log-::-2026%E2%80%9012
 [2025-12]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9012
 [2025-11]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9011
 [2025-10]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9010
