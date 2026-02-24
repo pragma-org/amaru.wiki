@@ -3,7 +3,7 @@
 | Entry              | Keywords                                                                                                              |
 | ---------------    | --------------------------------------------------------------------------------------------------------------------- |
 | [February][2026-02] |                                                                                                                     |
-| [January][2026-01] | `Pure-Stage Networking`, `Miniprotocols`, `Observability / OTEL`, `Relay Performance`, `Simulation & Replay`                                                                                                                     
+| [January][2026-01] | `Pure-Stage Networking`, `Miniprotocols`, `Observability / OTEL`, `Relay Performance`, `Simulation & Replay`, `Zero-Knowledge`                                                                                                                    
 
 [2026-01]: https://github.com/pragma-org/amaru/wiki/log-::-2026%E2%80%9001
 
