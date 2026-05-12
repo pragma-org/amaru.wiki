@@ -1,12 +1,13 @@
 ## 2026
 
 | Entry               | Keywords                                                                                                                       |
-| : ----------------- | -----------------------------------------------------------------------------------------------------------------------------: |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | [May][2026-05]      |                                                                                                                                |
 | [April][2026-04]    | `Relay Readiness`, `Mempool & TxSubmission`, `Snapshots & Bootstrapping`, `Simulation Time`, `Trace/OTEL Tooling`              |
 | [March][2026-03]    | `Consensus Graph`, `Simulation Properties`, `ChainSync Responder`, `TxSubmission`, `Observability Tooling`                     |
 | [February][2026-02] | `Pure-Stage Network Stack`, `Observability / OTEL UI`, `Deterministic Simulation`, `Relay Demo`, `Snapshots Pipeline`          |
 | [January][2026-01]  | `Pure-Stage Networking`, `Miniprotocols`, `Observability / OTEL`, `Relay Performance`, `Simulation & Replay`, `Zero-Knowledge` |
+
                                                                                                               
 ## 2025
 
