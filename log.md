@@ -4,8 +4,8 @@
 | ---------------    | --------------------------------------------------------------------------------------------------------------------- |
 | [May][2026-05] |                                                                                                                     |
 | [April][2026-04] |                                                                                                                     |
-| [March][2026-03] |                                                                                                                     |
-| [February][2026-02] | `Consensus Graph`, `Simulation Properties`, `ChainSync Responder`, `TxSubmission`, `Observability Tooling`                                                                                                                     |
+| [March][2026-03] | `Consensus Graph`, `Simulation Properties`, `ChainSync Responder`, `TxSubmission`, `Observability Tooling`                                                                                                                 |
+| [February][2026-02] | `Pure-Stage Network Stack`, `Observability / OTEL UI`, `Deterministic Simulation`, `Relay Demo`, `Snapshots Pipeline`                                                                                                                     |
 | [January][2026-01] | `Pure-Stage Networking`, `Miniprotocols`, `Observability / OTEL`, `Relay Performance`, `Simulation & Replay`, `Zero-Knowledge`                                                                                                                    
 
 [2026-01]: https://github.com/pragma-org/amaru/wiki/log-::-2026%E2%80%9001
