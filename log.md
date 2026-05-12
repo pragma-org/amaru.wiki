@@ -25,7 +25,7 @@
 | [March][2025-03]     | `Simulation Testing`, `Deterministic Runtime`, `Stake Distribution`, `Ledger Validation`, `DReps`                     |
 | [February][2025-02]  | `VRF`, `Praos Nonce`, `Ouroboros`, `Chain Generation`, `Simulation Testing`                                           |
 | [January][2025-01]   | `Consensus`, `Gasket`, `Simulation Testing`, `Deterministic Event Loop`, `SEDA / Disruptor`                           
-|
+
 
 [2026-05]: https://github.com/pragma-org/amaru/wiki/log-::-2026%E2%80%9005
 [2026-04]: https://github.com/pragma-org/amaru/wiki/log-::-2026%E2%80%9004
