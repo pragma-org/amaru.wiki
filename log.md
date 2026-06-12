@@ -1,14 +1,21 @@
 ## 2026
 
-| Entry               | Keywords                                                                                                                       |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| [May][2026-05]      |                                                                                                                                |
-| [April][2026-04]    | `Relay Readiness`, `Mempool & TxSubmission`, `Snapshots & Bootstrapping`, `Simulation Time`, `Trace/OTEL Tooling`              |
-| [March][2026-03]    | `Consensus Graph`, `Simulation Properties`, `ChainSync Responder`, `TxSubmission`, `Observability Tooling`                     |
-| [February][2026-02] | `Pure-Stage Network Stack`, `Observability / OTEL UI`, `Deterministic Simulation`, `Relay Demo`, `Snapshots Pipeline`          |
-| [January][2026-01]  | `Pure-Stage Networking`, `Miniprotocols`, `Observability / OTEL`, `Relay Performance`, `Simulation & Replay`, `Zero-Knowledge` |
-
-                                                                                                              
+| Entry               | Keywords                                                                                                          |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| [June][2026-06]     |                                                                                                                   |
+| [May][2026-05]      | `Relay Demo`, `Mempool / TxSubmission`, `Dynamic Peers`, `Snapshots`, `Metrics & Traces`                          |
+| [April][2026-04]    | `Relay Readiness`, `Mempool & TxSubmission`, `Snapshots & Bootstrapping`, `Simulation Time`, `Trace/OTEL Tooling` |
+| [March][2026-03]    | `Consensus Graph`, `Simulation Properties`, `ChainSync Responder`, `TxSubmission`, `Observability Tooling`        |
+| [February][2026-02] | `Network Stack`, `Observability`, `Deterministic Simulation`, `Relay Demo`, `Snapshots Pipeline`                  |
+| [January][2026-01]  | `Pure-Stage`, `Miniprotocols`, `Observability`, `Relay Performance`, `Simulation & Replay`, `Zero-Knowledge`      |
+            
+[2026-06]: https://github.com/pragma-org/amaru/wiki/log-::-2026%E2%80%9006
+[2026-05]: https://github.com/pragma-org/amaru/wiki/log-::-2026%E2%80%9005
+[2026-04]: https://github.com/pragma-org/amaru/wiki/log-::-2026%E2%80%9004
+[2026-03]: https://github.com/pragma-org/amaru/wiki/log-::-2026%E2%80%9003
+[2026-02]: https://github.com/pragma-org/amaru/wiki/log-::-2026%E2%80%9002
+[2026-01]: https://github.com/pragma-org/amaru/wiki/log-::-2026%E2%80%9001
+                                                                                                  
 ## 2025
 
 | Entry                | Keywords                                                                                                              |
@@ -25,12 +32,6 @@
 | [February][2025-02]  | `VRF`, `Praos Nonce`, `Ouroboros`, `Chain Generation`, `Simulation Testing`                                           |
 | [January][2025-01]   | `Consensus`, `Gasket`, `Simulation Testing`, `Deterministic Event Loop`, `SEDA / Disruptor`                           
 
-
-[2026-05]: https://github.com/pragma-org/amaru/wiki/log-::-2026%E2%80%9005
-[2026-04]: https://github.com/pragma-org/amaru/wiki/log-::-2026%E2%80%9004
-[2026-03]: https://github.com/pragma-org/amaru/wiki/log-::-2026%E2%80%9003
-[2026-02]: https://github.com/pragma-org/amaru/wiki/log-::-2026%E2%80%9002
-[2026-01]: https://github.com/pragma-org/amaru/wiki/log-::-2026%E2%80%9001
 [2025-12]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9012
 [2025-11]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9011
 [2025-10]: https://github.com/pragma-org/amaru/wiki/log-::-2025%E2%80%9010
