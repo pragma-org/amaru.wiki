@@ -2,6 +2,7 @@
 
 | Entry               | Keywords                                                                                                          |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| [July][2026-07]     |                                                                                                                   |
 | [June][2026-06]     |                                                                                                                   |
 | [May][2026-05]      | `Relay Demo`, `Mempool / TxSubmission`, `Dynamic Peers`, `Snapshots`, `Metrics & Traces`                          |
 | [April][2026-04]    | `Relay Readiness`, `Mempool & TxSubmission`, `Snapshots & Bootstrapping`, `Simulation Time`, `Trace/OTEL Tooling` |
@@ -9,6 +10,7 @@
 | [February][2026-02] | `Network Stack`, `Observability`, `Deterministic Simulation`, `Relay Demo`, `Snapshots Pipeline`                  |
 | [January][2026-01]  | `Pure-Stage`, `Miniprotocols`, `Observability`, `Relay Performance`, `Simulation & Replay`, `Zero-Knowledge`      |
             
+[2026-07]: https://github.com/pragma-org/amaru/wiki/log-::-2026%E2%80%9007
 [2026-06]: https://github.com/pragma-org/amaru/wiki/log-::-2026%E2%80%9006
 [2026-05]: https://github.com/pragma-org/amaru/wiki/log-::-2026%E2%80%9005
 [2026-04]: https://github.com/pragma-org/amaru/wiki/log-::-2026%E2%80%9004
